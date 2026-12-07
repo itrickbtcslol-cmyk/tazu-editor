@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09080f">
+<title>TAZU EDITOR</title>
+<style>
+:root{--bg:#09080f;--panel:#14121d;--panel2:#1c1928;--line:#302a40;--purple:#9b5cff;--purple2:#7138d5;--muted:#a69db8;--white:#f7f3ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{border:0;color:white;background:var(--purple2);padding:11px 14px;border-radius:11px;font-weight:650;cursor:pointer}
+button.secondary{background:#292438;border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0c0a13;z-index:5}
+.logo{font-weight:900;letter-spacing:1.5px}.logo span{color:var(--purple)}
+main{max-width:980px;margin:auto;padding:14px;display:grid;gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}
+.section-title{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:1.2px;margin-bottom:11px}
+.toolbar{display:flex;gap:8px;align-items:center}.toolbar button{flex:1}
+.preview-wrap{background:#030207;border-radius:12px;overflow:hidden;display:grid;place-items:center;min-height:210px;position:relative}
+video{display:block;width:100%;max-height:52vh;background:#030207;object-fit:contain}
+#empty{color:#857b98;text-align:center;padding:35px 12px}
+#overlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:28px;font-weight:900;text-align:center;text-shadow:0 2px 8px #000;white-space:pre-wrap;max-width:90%;pointer-events:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.row label{color:#d9d1e8}.row input[type=range]{width:58%;accent-color:var(--purple)}
+.row input[type=text],select{background:var(--panel2);color:white;border:1px solid var(--line);border-radius:9px;padding:10px;width:100%}
+.timeline{display:grid;gap:9px}.time-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+input[type=range]{accent-color:var(--purple)}
+.trimline{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.trimline input{width:100%;accent-color:var(--purple)}
+.small{color:var(--muted);font-size:12px;line-height:1.45}
+.status{color:#cdb4ff;min-height:18px;font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.exportrow{display:flex;gap:8px;flex-wrap:wrap}.exportrow button{flex:1}
+footer{text-align:center;color:#6f667e;padding:8px 15px 24px;font-size:11px}
+@media(min-width:760px){main{grid-template-columns:1.2fr .8fr;align-items:start}.preview-panel{grid-row:span 2}.preview-wrap{min-height:400px}.controls{display:grid;gap:12px}}
+</style>
+</head>
+<body>
+<header><div class="logo">TAZU <span>EDITOR</span></div><button id="importBtn">＋ Import</button><input id="fileInput" type="file" accept="video/*" hidden></header>
+<main>
+<section class="panel preview-panel">
+ <div class="section-title">PREVIEW</div>
+ <div class="preview-wrap" id="previewWrap">
+  <div id="empty">Import a video to start editing</div>
+  <video id="video" playsinline controls hidden></video>
+  <div id="overlay"></div>
+ </div>
+ <div class="row"><span id="currentTime">00:00.0</span><span id="duration">00:00.0</span></div>
+ <div class="toolbar"><button class="secondary" id="playBtn" disabled>▶ Play</button><button class="secondary" id="restartBtn" disabled>↺ Restart</button></div>
+ <p class="small" id="fileName">No video selected</p>
+</section>
+<div class="controls">
+<section class="panel">
+ <div class="section-title">TIMELINE / TRIM</div>
+ <div class="timeline">
+  <div class="time-labels"><span>IN POINT</span><span id="inLabel">0.0s</span></div>
+  <input id="trimStart" type="range" min="0" max="1" step=".1" value="0" disabled>
+  <div class="time-labels"><span>OUT POINT</span><span id="outLabel">0.0s</span></div>
+  <input id="trimEnd" type="range" min="0" max="1" step=".1" value="1" disabled>
+  <div class="small">Choose the section to export. Preview playback stops at the out point.</div>
+ </div>
+</section>
+<section class="panel">
+ <div class="section-title">TEXT OVERLAY</div>
+ <div class="row"><input id="textInput" type="text" placeholder="Type a title or caption"></div>
+ <div class="row"><label for="textSize">Text size</label><input id="textSize" type="range" min="14" max="56" value="28"></div>
+ <div class="row"><label for="textColor">Text color</label><select id="textColor"><option value="#ffffff">White</option><option value="#b98aff">Purple</option><option value="#ffdc68">Gold</option><option value="#ff6c91">Pink</option></select></div>
+</section>
+<section class="panel">
+ <div class="section-title">COLOR & AUDIO</div>
+ <div class="row"><label for="filter">Filter</label><select id="filter"><option value="none">Original</option><option value="grayscale(1)">Black & White</option><option value="sepia(.8)">Vintage</option><option value="contrast(1.3) saturate(1.25)">Punchy</option><option value="brightness(1.15) saturate(1.2)">Bright</option><option value="saturate(1.8)">Vibrant</option></select></div>
+ <div class="row"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="1" step=".05" value="1"></div>
+</section>
+<section class="panel">
+ <div class="section-title">EXPORT</div>
+ <div class="exportrow"><button id="exportBtn" disabled>Export video</button><button class="secondary" id="resetBtn">Reset</button></div>
+ <div class="status" id="status" aria-live="polite"></div>
+ <p class="small">Export records the preview with your trim, text and filter settings. Keep this page open until export finishes. The output format depends on your browser.</p>
+</section>
+</div>
+</main>
+<footer>TAZU EDITOR V1.0 · Local browser prototype · Your video stays on your device</footer>
+<script>
+const $=id=>document.getElementById(id);
+const video=$('video'), fileInput=$('fileInput'), trimStart=$('trimStart'), trimEnd=$('trimEnd');
+let videoURL=null, exporting=false;
+const fmt=t=>{if(!Number.isFinite(t))t=0;return `${String(Math.floor(t/60)).padStart(2,'0')}:${(t%60).toFixed(1).padStart(4,'0')}`};
+function say(s){$('status').textContent=s}
+function updateOverlay(){
+ const el=$('overlay');el.textContent=$('textInput').value;
+ el.style.fontSize=$('textSize').value+'px';el.style.color=$('textColor').value;
+}
+function updateFilter(){video.style.filter=$('filter').value}
+function updateTimes(){
+ $('currentTime').textContent=fmt(video.currentTime);
+ $('duration').textContent=fmt(video.duration);
+ $('inLabel').textContent=Number(trimStart.value).toFixed(1)+'s';
+ $('outLabel').textContent=Number(trimEnd.value).toFixed(1)+'s';
+}
+$('importBtn').onclick=()=>$('fileInput').click();
+fileInput.onchange=()=>{
+ const file=fileInput.files?.[0];if(!file)return;
+ if(videoURL)URL.revokeObjectURL(videoURL);
+ videoURL=URL.createObjectURL(file);video.src=videoURL;video.hidden=false;
+ $('empty').hidden=true;$('fileName').textContent=file.name;
+ video.load();say('Video loaded. Set your trim points and edit.');
+};
+video.onloadedmetadata=()=>{
+ const d=video.duration||0;trimStart.max=d;trimEnd.max=d;
+ trimStart.value=0;trimEnd.value=d;
+ [trimStart,trimEnd].forEach(x=>x.disabled=false);
+ ['playBtn','restartBtn','exportBtn'].forEach(id=>$(id).disabled=false);
+ updateTimes();
+};
+video.ontimeupdate=()=>{
+ updateTimes();
+ if(!exporting && video.currentTime>=Number(trimEnd.value) && !video.paused){video.pause();video.currentTime=Number(trimEnd.value)}
+};
+$('playBtn').onclick=async()=>{
+ if(video.paused){if(video.currentTime<Number(trimStart.value)||video.currentTime>=Number(trimEnd.value))video.currentTime=Number(trimStart.value);try{await video.play();$('playBtn').textContent='Ⅱ Pause'}catch(e){say('Tap play on the video preview to start playback.')}}
+ else{video.pause();$('playBtn').textContent='▶ Play'}
+};
+video.onpause=()=>{$('playBtn').textContent='▶ Play'};
+$('restartBtn').onclick=()=>{video.currentTime=Number(trimStart.value);video.pause()};
+trimStart.oninput=()=>{if(Number(trimStart.value)>=Number(trimEnd.value))trimEnd.value=Math.min(video.duration,Number(trimStart.value)+.1);updateTimes();video.currentTime=Number(trimStart.value)};
+trimEnd.oninput=()=>{if(Number(trimEnd.value)<=Number(trimStart.value))trimStart.value=Math.max(0,Number(trimEnd.value)-.1);updateTimes()};
+$('textInput').oninput=updateOverlay;$('textSize').oninput=updateOverlay;$('textColor').onchange=updateOverlay;
+$('filter').onchange=updateFilter;$('volume').oninput=()=>video.volume=Number($('volume').value);
+$('resetBtn').onclick=()=>{
+ if(!video.src)return;
+ trimStart.value=0;trimEnd.value=video.duration;video.currentTime=0;
+ $('textInput').value='';$('textSize').value=28;$('textColor').value='#ffffff';
+ $('filter').value='none';$('volume').value=1;video.volume=1;updateOverlay();updateFilter();updateTimes();say('Edits reset.');
+};
+function chooseMime(){
+ const types=['video/mp4;codecs=h264,aac','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+ return types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
+}
+$('exportBtn').onclick=async()=>{
+ if(!video.src||exporting)return;
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){say('Video export is not supported by this browser. Try a recent version of Safari or Chrome.');return}
+ const start=Number(trimStart.value),end=Number(trimEnd.value);
+ if(end-start<.15){say('Choose a longer trim range.');return}
+ const mime=chooseMime();if(!mime){say('This browser does not report a supported recording format.');return}
+ exporting=true;$('exportBtn').disabled=true;say('Preparing export…');
+ const canvas=document.createElement('canvas');
+ canvas.width=Math.min(1920,video.videoWidth||1280);canvas.height=Math.round(canvas.width*(video.videoHeight||720)/(video.videoWidth||1280));
+ const ctx=canvas.getContext('2d');const stream=canvas.captureStream(30);
+ let recorder, chunks=[];
+ try{
+  recorder=new MediaRecorder(stream,{mimeType:mime});
+  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  recorder.onerror=()=>{say('Export failed. Try a shorter clip or another browser.');cleanup()};
+  recorder.onstop=()=>{
+   const blob=new Blob(chunks,{type:mime});const ext=mime.includes('mp4')?'mp4':'webm';
+   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='tazu-edit.'+ext;
+   document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),60000);
+   say('Export complete. If no save prompt appeared, check your browser downloads.');
+   cleanup();
+  };
+  const draw=()=>{
+   if(!exporting)return;
+   ctx.save();ctx.filter=$('filter').value==='none'?'none':$('filter').value;
+   ctx.drawImage(video,0,0,canvas.width,canvas.height);ctx.restore();
+   const caption=$('textInput').value;
+   if(caption){
+    const size=Number($('textSize').value)*canvas.width/Math.max(320,window.innerWidth);
+    ctx.font=`900 ${size}px -apple-system,Arial,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.lineWidth=Math.max(2,size*.08);ctx.strokeStyle='rgba(0,0,0,.8)';ctx.fillStyle=$('textColor').value;
+    const lines=caption.split('\n');const lineH=size*1.2;const y=canvas.height/2-(lines.length-1)*lineH/2;
+    lines.forEach((line,i)=>{ctx.strokeText(line,canvas.width/2,y+i*lineH,canvas.width*.9);ctx.fillText(line,canvas.width/2,y+i*lineH,canvas.width*.9)});
+   }
+   if(video.currentTime>=end||video.ended){video.pause();if(recorder.state!=='inactive')recorder.stop();return}
+   requestAnimationFrame(draw);
+  };
+  video.pause();video.currentTime=start;
+  await new Promise(resolve=>{const done=()=>{video.removeEventListener('seeked',done);resolve()};video.addEventListener('seeked',done);setTimeout(resolve,1000)});
+  video.volume=Number($('volume').value);
+  recorder.start(250);say('Exporting… keep this page open.');
+  await video.play();requestAnimationFrame(draw);
+ }catch(err){say('Export could not start: '+err.message);cleanup()}
+ function cleanup(){exporting=false;$('exportBtn').disabled=false;stream.getTracks().forEach(t=>t.stop());video.pause();video.currentTime=start;$('playBtn').textContent='▶ Play'}
+};
+updateOverlay();updateFilter();
+</script>
+</body>
+</html>
