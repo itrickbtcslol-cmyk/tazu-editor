@@ -3,186 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09080f">
+<meta name="theme-color" content="#090711">
 <title>TAZU EDITOR</title>
 <style>
-:root{--bg:#09080f;--panel:#14121d;--panel2:#1c1928;--line:#302a40;--purple:#9b5cff;--purple2:#7138d5;--muted:#a69db8;--white:#f7f3ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,select{font:inherit}button{border:0;color:white;background:var(--purple2);padding:11px 14px;border-radius:11px;font-weight:650;cursor:pointer}
-button.secondary{background:#292438;border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
-header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0c0a13;z-index:5}
-.logo{font-weight:900;letter-spacing:1.5px}.logo span{color:var(--purple)}
-main{max-width:980px;margin:auto;padding:14px;display:grid;gap:12px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}
-.section-title{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:1.2px;margin-bottom:11px}
-.toolbar{display:flex;gap:8px;align-items:center}.toolbar button{flex:1}
-.preview-wrap{background:#030207;border-radius:12px;overflow:hidden;display:grid;place-items:center;min-height:210px;position:relative}
-video{display:block;width:100%;max-height:52vh;background:#030207;object-fit:contain}
-#empty{color:#857b98;text-align:center;padding:35px 12px}
-#overlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:28px;font-weight:900;text-align:center;text-shadow:0 2px 8px #000;white-space:pre-wrap;max-width:90%;pointer-events:none}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
-.row label{color:#d9d1e8}.row input[type=range]{width:58%;accent-color:var(--purple)}
-.row input[type=text],select{background:var(--panel2);color:white;border:1px solid var(--line);border-radius:9px;padding:10px;width:100%}
-.timeline{display:grid;gap:9px}.time-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
-input[type=range]{accent-color:var(--purple)}
-.trimline{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.trimline input{width:100%;accent-color:var(--purple)}
-.small{color:var(--muted);font-size:12px;line-height:1.45}
-.status{color:#cdb4ff;min-height:18px;font-size:12px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.exportrow{display:flex;gap:8px;flex-wrap:wrap}.exportrow button{flex:1}
-footer{text-align:center;color:#6f667e;padding:8px 15px 24px;font-size:11px}
-@media(min-width:760px){main{grid-template-columns:1.2fr .8fr;align-items:start}.preview-panel{grid-row:span 2}.preview-wrap{min-height:400px}.controls{display:grid;gap:12px}}
+:root{--bg:#090711;--panel:#151121;--panel2:#201832;--line:#332449;--purple:#a76bff;--purple2:#7138c9;--text:#fbf8ff;--muted:#a99db9}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{background:radial-gradient(ellipse at 50% -15%,#42216d 0,#171027 34%,#090711 72%);padding-bottom:86px}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px 20px}
+.top{height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:1000;letter-spacing:1.7px;font-size:19px}.logo span{color:var(--purple)}
+.pro{background:#291b43;border:1px solid #503477;color:#e8d8ff;border-radius:30px;padding:10px 14px;font-size:12px;font-weight:800}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#211631;border:1px solid #63408c;color:#d9bcff;font-size:20px}
+.hero{padding:20px 2px 16px}.eyebrow{color:#c7a8f4;font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:30px;line-height:1.08;margin:8px 0 7px;letter-spacing:-.8px}.hero p{margin:0;color:var(--muted);font-size:13px}
+.create{display:grid;grid-template-columns:1.25fr 1fr;gap:11px;margin:15px 0 23px}
+.create button{min-height:145px;border-radius:20px;text-align:left;padding:17px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 14px 30px #0004}
+.primary{background:linear-gradient(145deg,#a66aff,#6330b2)}.secondary{background:linear-gradient(145deg,#282039,#171321);border:1px solid #44335c}
+.tileicon{width:39px;height:39px;border-radius:12px;background:#100c18a8;display:grid;place-items:center;font-size:23px;font-weight:800}
+.tiletitle{font-size:19px;font-weight:900}.tilesub{font-size:11px;opacity:.8;margin-top:3px}
+.section{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 11px}.section h2{font-size:15px;margin:0;letter-spacing:.2px}.section small{color:#b89be0;font-size:11px}
+.projects{display:flex;gap:10px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.projects::-webkit-scrollbar{display:none}
+.project{flex:0 0 116px;height:132px;border-radius:15px;border:1px solid #47345f;background:linear-gradient(150deg,#513080,#1b1428 65%);padding:10px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.project:nth-child(2){background:linear-gradient(150deg,#49305f,#1b1428 70%)}.project:nth-child(3){background:linear-gradient(150deg,#302d67,#171321 70%)}
+.thumb{font-size:25px;color:#d9c1ff}.pname{font-size:12px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ptime{font-size:10px;color:#c0b2d1}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.tool{min-height:94px;border:1px solid #30243f;border-radius:15px;background:linear-gradient(145deg,#1a1524,#100d17);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:10px 5px}
+.tool .ico{font-size:24px;color:#cdaaff}.tool b{font-size:11px;font-weight:750}
+.banner{margin-top:19px;border:1px solid #47315f;border-radius:16px;padding:14px;background:linear-gradient(110deg,#241637,#15101f);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.banner strong{font-size:13px}.banner p{margin:4px 0 0;color:var(--muted);font-size:11px}.banner button{background:#7540bd;padding:10px 13px;border-radius:11px;font-size:11px;font-weight:850;white-space:nowrap}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#0d0a14ed;backdrop-filter:blur(18px);border-top:1px solid #30243f}
+.nav{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.nav button{background:transparent;color:#887c99;padding:7px 3px;border-radius:12px;font-size:10px;font-weight:750;display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav .active{color:#d9baff;background:#211632}.nav i{font-style:normal;font-size:20px}
+.intro{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 43%,#4a2374 0,#170f25 38%,#07060b 78%);display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .55s ease,visibility .55s ease}
+.intro.hide{opacity:0;visibility:hidden;pointer-events:none}.intrologo{font-size:35px;font-weight:1000;letter-spacing:3px;text-shadow:0 0 28px #a76bff88}.intrologo span{color:#bd91ff}.introline{height:3px;width:170px;background:#322242;border-radius:9px;margin-top:22px;overflow:hidden}.introline:after{content:"";display:block;height:100%;width:45%;background:#b98aff;animation:load 1.35s ease forwards}
+.intro small{margin-top:15px;color:#b9a9cc;letter-spacing:3px;font-size:9px}
+@keyframes load{from{width:0}to{width:100%}}@media(min-width:600px){.app{padding-left:24px;padding-right:24px}.hero h1{font-size:38px}.create button{min-height:165px}.tools{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<header><div class="logo">TAZU <span>EDITOR</span></div><button id="importBtn">＋ Import</button><input id="fileInput" type="file" accept="video/*" hidden></header>
-<main>
-<section class="panel preview-panel">
- <div class="section-title">PREVIEW</div>
- <div class="preview-wrap" id="previewWrap">
-  <div id="empty">Import a video to start editing</div>
-  <video id="video" playsinline controls hidden></video>
-  <div id="overlay"></div>
- </div>
- <div class="row"><span id="currentTime">00:00.0</span><span id="duration">00:00.0</span></div>
- <div class="toolbar"><button class="secondary" id="playBtn" disabled>▶ Play</button><button class="secondary" id="restartBtn" disabled>↺ Restart</button></div>
- <p class="small" id="fileName">No video selected</p>
-</section>
-<div class="controls">
-<section class="panel">
- <div class="section-title">TIMELINE / TRIM</div>
- <div class="timeline">
-  <div class="time-labels"><span>IN POINT</span><span id="inLabel">0.0s</span></div>
-  <input id="trimStart" type="range" min="0" max="1" step=".1" value="0" disabled>
-  <div class="time-labels"><span>OUT POINT</span><span id="outLabel">0.0s</span></div>
-  <input id="trimEnd" type="range" min="0" max="1" step=".1" value="1" disabled>
-  <div class="small">Choose the section to export. Preview playback stops at the out point.</div>
- </div>
-</section>
-<section class="panel">
- <div class="section-title">TEXT OVERLAY</div>
- <div class="row"><input id="textInput" type="text" placeholder="Type a title or caption"></div>
- <div class="row"><label for="textSize">Text size</label><input id="textSize" type="range" min="14" max="56" value="28"></div>
- <div class="row"><label for="textColor">Text color</label><select id="textColor"><option value="#ffffff">White</option><option value="#b98aff">Purple</option><option value="#ffdc68">Gold</option><option value="#ff6c91">Pink</option></select></div>
-</section>
-<section class="panel">
- <div class="section-title">COLOR & AUDIO</div>
- <div class="row"><label for="filter">Filter</label><select id="filter"><option value="none">Original</option><option value="grayscale(1)">Black & White</option><option value="sepia(.8)">Vintage</option><option value="contrast(1.3) saturate(1.25)">Punchy</option><option value="brightness(1.15) saturate(1.2)">Bright</option><option value="saturate(1.8)">Vibrant</option></select></div>
- <div class="row"><label for="volume">Volume</label><input id="volume" type="range" min="0" max="1" step=".05" value="1"></div>
-</section>
-<section class="panel">
- <div class="section-title">EXPORT</div>
- <div class="exportrow"><button id="exportBtn" disabled>Export video</button><button class="secondary" id="resetBtn">Reset</button></div>
- <div class="status" id="status" aria-live="polite"></div>
- <p class="small">Export records the preview with your trim, text and filter settings. Keep this page open until export finishes. The output format depends on your browser.</p>
-</section>
+<div class="intro" id="intro" aria-label="TAZU EDITOR intro">
+  <div class="intrologo">TAZU <span>EDITOR</span></div>
+  <div class="introline"></div><small>CREATE WITHOUT LIMITS</small>
+  <button id="skipIntro" style="position:absolute;right:20px;bottom:calc(24px + env(safe-area-inset-bottom));background:#241832;border:1px solid #62438b;border-radius:20px;padding:9px 14px;font-size:11px">Skip intro</button>
 </div>
-</main>
-<footer>TAZU EDITOR V1.0 · Local browser prototype · Your video stays on your device</footer>
+<div class="app">
+  <header class="top"><div class="logo">TAZU <span>EDITOR</span></div><button class="pro" id="studioBtn">✦ STUDIO</button><div class="avatar">T</div></header>
+  <section class="hero"><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h1>Make something<br>that moves.</h1><p>Professional editing. Right from your phone.</p></section>
+  <section class="create">
+    <button class="primary" id="newVideo"><span class="tileicon">＋</span><span><span class="tiletitle">New video</span><br><span class="tilesub">Start a project from your media</span></span></button>
+    <button class="secondary" id="editPhoto"><span class="tileicon">▧</span><span><span class="tiletitle">Edit photo</span><br><span class="tilesub">Open the studio workspace</span></span></button>
+  </section>
+  <div class="section"><h2>Recent projects</h2><small id="recentHint">YOUR WORK</small></div>
+  <section class="projects" id="projects">
+    <button class="project" data-open="1"><span class="thumb">▶</span><span><span class="pname">New project</span><br><span class="ptime">Open editor</span></span></button>
+    <button class="project" data-open="1"><span class="thumb">✦</span><span><span class="pname">Effects study</span><br><span class="ptime">Sample workspace</span></span></button>
+    <button class="project" data-open="1"><span class="thumb">▤</span><span><span class="pname">Motion edit</span><br><span class="ptime">Sample workspace</span></span></button>
+  </section>
+  <div class="section"><h2>Quick tools</h2><small>OPEN IN STUDIO</small></div>
+  <section class="tools">
+    <button class="tool" data-tool="AutoCut"><span class="ico">◫</span><b>AutoCut</b></button>
+    <button class="tool" data-tool="Retouch"><span class="ico">✧</span><b>Retouch</b></button>
+    <button class="tool" data-tool="AI generator"><span class="ico">✦</span><b>AI generator</b></button>
+    <button class="tool" data-tool="Photo tools"><span class="ico">▧</span><b>Photo tools</b></button>
+    <button class="tool" data-tool="Keyframes"><span class="ico">◉</span><b>Keyframes</b></button>
+    <button class="tool" data-tool="Auto enhance"><span class="ico">✣</span><b>Auto enhance</b></button>
+    <button class="tool" data-tool="Cover maker"><span class="ico">▱</span><b>Cover maker</b></button>
+    <button class="tool" data-tool="Text & captions"><span class="ico">T</span><b>Text & captions</b></button>
+    <button class="tool" data-tool="Effects"><span class="ico">✴</span><b>Effects</b></button>
+  </section>
+  <section class="banner"><div><strong>Ready for a new edit?</strong><p>Open the full timeline and editing controls.</p></div><button id="openStudio">OPEN STUDIO ↗</button></section>
+</div>
+<nav class="bottom"><div class="nav">
+  <button class="active" data-tab="Edit"><i>✂</i>Edit</button><button data-tab="Templates"><i>▣</i>Templates</button><button data-tab="AI Lab"><i>✧</i>AI Lab</button><button data-tab="Library"><i>▱</i>Library</button>
+</div></nav>
 <script>
 const $=id=>document.getElementById(id);
-const video=$('video'), fileInput=$('fileInput'), trimStart=$('trimStart'), trimEnd=$('trimEnd');
-let videoURL=null, exporting=false;
-const fmt=t=>{if(!Number.isFinite(t))t=0;return `${String(Math.floor(t/60)).padStart(2,'0')}:${(t%60).toFixed(1).padStart(4,'0')}`};
-function say(s){$('status').textContent=s}
-function updateOverlay(){
- const el=$('overlay');el.textContent=$('textInput').value;
- el.style.fontSize=$('textSize').value+'px';el.style.color=$('textColor').value;
-}
-function updateFilter(){video.style.filter=$('filter').value}
-function updateTimes(){
- $('currentTime').textContent=fmt(video.currentTime);
- $('duration').textContent=fmt(video.duration);
- $('inLabel').textContent=Number(trimStart.value).toFixed(1)+'s';
- $('outLabel').textContent=Number(trimEnd.value).toFixed(1)+'s';
-}
-$('importBtn').onclick=()=>$('fileInput').click();
-fileInput.onchange=()=>{
- const file=fileInput.files?.[0];if(!file)return;
- if(videoURL)URL.revokeObjectURL(videoURL);
- videoURL=URL.createObjectURL(file);video.src=videoURL;video.hidden=false;
- $('empty').hidden=true;$('fileName').textContent=file.name;
- video.load();say('Video loaded. Set your trim points and edit.');
-};
-video.onloadedmetadata=()=>{
- const d=video.duration||0;trimStart.max=d;trimEnd.max=d;
- trimStart.value=0;trimEnd.value=d;
- [trimStart,trimEnd].forEach(x=>x.disabled=false);
- ['playBtn','restartBtn','exportBtn'].forEach(id=>$(id).disabled=false);
- updateTimes();
-};
-video.ontimeupdate=()=>{
- updateTimes();
- if(!exporting && video.currentTime>=Number(trimEnd.value) && !video.paused){video.pause();video.currentTime=Number(trimEnd.value)}
-};
-$('playBtn').onclick=async()=>{
- if(video.paused){if(video.currentTime<Number(trimStart.value)||video.currentTime>=Number(trimEnd.value))video.currentTime=Number(trimStart.value);try{await video.play();$('playBtn').textContent='Ⅱ Pause'}catch(e){say('Tap play on the video preview to start playback.')}}
- else{video.pause();$('playBtn').textContent='▶ Play'}
-};
-video.onpause=()=>{$('playBtn').textContent='▶ Play'};
-$('restartBtn').onclick=()=>{video.currentTime=Number(trimStart.value);video.pause()};
-trimStart.oninput=()=>{if(Number(trimStart.value)>=Number(trimEnd.value))trimEnd.value=Math.min(video.duration,Number(trimStart.value)+.1);updateTimes();video.currentTime=Number(trimStart.value)};
-trimEnd.oninput=()=>{if(Number(trimEnd.value)<=Number(trimStart.value))trimStart.value=Math.max(0,Number(trimEnd.value)-.1);updateTimes()};
-$('textInput').oninput=updateOverlay;$('textSize').oninput=updateOverlay;$('textColor').onchange=updateOverlay;
-$('filter').onchange=updateFilter;$('volume').oninput=()=>video.volume=Number($('volume').value);
-$('resetBtn').onclick=()=>{
- if(!video.src)return;
- trimStart.value=0;trimEnd.value=video.duration;video.currentTime=0;
- $('textInput').value='';$('textSize').value=28;$('textColor').value='#ffffff';
- $('filter').value='none';$('volume').value=1;video.volume=1;updateOverlay();updateFilter();updateTimes();say('Edits reset.');
-};
-function chooseMime(){
- const types=['video/mp4;codecs=h264,aac','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
- return types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
-}
-$('exportBtn').onclick=async()=>{
- if(!video.src||exporting)return;
- if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){say('Video export is not supported by this browser. Try a recent version of Safari or Chrome.');return}
- const start=Number(trimStart.value),end=Number(trimEnd.value);
- if(end-start<.15){say('Choose a longer trim range.');return}
- const mime=chooseMime();if(!mime){say('This browser does not report a supported recording format.');return}
- exporting=true;$('exportBtn').disabled=true;say('Preparing export…');
- const canvas=document.createElement('canvas');
- canvas.width=Math.min(1920,video.videoWidth||1280);canvas.height=Math.round(canvas.width*(video.videoHeight||720)/(video.videoWidth||1280));
- const ctx=canvas.getContext('2d');const stream=canvas.captureStream(30);
- let recorder, chunks=[];
- try{
-  recorder=new MediaRecorder(stream,{mimeType:mime});
-  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-  recorder.onerror=()=>{say('Export failed. Try a shorter clip or another browser.');cleanup()};
-  recorder.onstop=()=>{
-   const blob=new Blob(chunks,{type:mime});const ext=mime.includes('mp4')?'mp4':'webm';
-   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='tazu-edit.'+ext;
-   document.body.appendChild(a);a.click();a.remove();
-   setTimeout(()=>URL.revokeObjectURL(url),60000);
-   say('Export complete. If no save prompt appeared, check your browser downloads.');
-   cleanup();
-  };
-  const draw=()=>{
-   if(!exporting)return;
-   ctx.save();ctx.filter=$('filter').value==='none'?'none':$('filter').value;
-   ctx.drawImage(video,0,0,canvas.width,canvas.height);ctx.restore();
-   const caption=$('textInput').value;
-   if(caption){
-    const size=Number($('textSize').value)*canvas.width/Math.max(320,window.innerWidth);
-    ctx.font=`900 ${size}px -apple-system,Arial,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.lineWidth=Math.max(2,size*.08);ctx.strokeStyle='rgba(0,0,0,.8)';ctx.fillStyle=$('textColor').value;
-    const lines=caption.split('\n');const lineH=size*1.2;const y=canvas.height/2-(lines.length-1)*lineH/2;
-    lines.forEach((line,i)=>{ctx.strokeText(line,canvas.width/2,y+i*lineH,canvas.width*.9);ctx.fillText(line,canvas.width/2,y+i*lineH,canvas.width*.9)});
-   }
-   if(video.currentTime>=end||video.ended){video.pause();if(recorder.state!=='inactive')recorder.stop();return}
-   requestAnimationFrame(draw);
-  };
-  video.pause();video.currentTime=start;
-  await new Promise(resolve=>{const done=()=>{video.removeEventListener('seeked',done);resolve()};video.addEventListener('seeked',done);setTimeout(resolve,1000)});
-  video.volume=Number($('volume').value);
-  recorder.start(250);say('Exporting… keep this page open.');
-  await video.play();requestAnimationFrame(draw);
- }catch(err){say('Export could not start: '+err.message);cleanup()}
- function cleanup(){exporting=false;$('exportBtn').disabled=false;stream.getTracks().forEach(t=>t.stop());video.pause();video.currentTime=start;$('playBtn').textContent='▶ Play'}
-};
-updateOverlay();updateFilter();
+function openStudio(importNow=false){location.href='editor.html'+(importNow?'?import=1':'')}
+$('newVideo').onclick=()=>openStudio(true);
+$('editPhoto').onclick=()=>openStudio(true);
+$('studioBtn').onclick=$('openStudio').onclick=()=>openStudio(false);
+$('skipIntro').onclick=()=>{$('intro').classList.add('hide');sessionStorage.setItem('tazuIntroSeen','1')};
+if(sessionStorage.getItem('tazuIntroSeen')==='1')$('intro').classList.add('hide');else setTimeout(()=>$('intro').classList.add('hide'),1900);
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openStudio(false));
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{sessionStorage.setItem('tazuTool',b.dataset.tool);openStudio(false)});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(b.dataset.tab==='Edit')return;if(b.dataset.tab==='Library'){alert('Your projects are stored locally in this browser. Use Save Project in the studio to download a project file.');return}if(b.dataset.tab==='Templates'){alert('Template presets are planned for a future update.');return}if(b.dataset.tab==='AI Lab'){alert('AI generation needs an online AI service. The AI Lab is not connected yet.');return}});
 </script>
-</body>
-</html>
+</body></html>
